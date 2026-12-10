@@ -11,7 +11,7 @@ main{max-width:1200px;margin:auto}.heading{display:flex;align-items:center;justi
 .stage{position:relative;background:#18374a}.stage canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
 .hudtop{position:absolute;left:12px;top:12px;display:flex;gap:9px;align-items:center;padding:7px 12px 7px 7px;border:2px solid #d9a94f;border-radius:12px;background:linear-gradient(135deg,#1a1625ee,#312031ee);box-shadow:0 3px #3c1c27}
 .face{width:58px;height:58px;border:2px solid #f2c66d;border-radius:9px;background:linear-gradient(135deg,#a91f35,#351b2b);display:grid;place-items:center;font-size:36px}
-.hudstats{width:205px}.hudstats b{font-size:15px}.bar{height:13px;border:1px solid #e0c28c;border-radius:9px;background:#211b2a;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;width:100%;transition:width .12s}.hp i{background:linear-gradient(90deg,#c9152d,#ff6554)}.mp i{background:linear-gradient(90deg,#155cc2,#5fd7ff)}
+.hudstats{width:205px}.hudstats b{font-size:15px}.bar{height:13px;border:1px solid #e0c28c;border-radius:9px;background:#211b2a;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;width:100%;transition:width .12s}.hp i{background:linear-gradient(90deg,#c9152d,#ff6554)}.mp i{background:linear-gradient(90deg,#155cc2,#5fd7ff)}.xp{height:8px;margin-top:5px}.xp i{background:linear-gradient(90deg,#d79a25,#fff08a)}
 .enemy-hud{position:absolute;left:12px;bottom:12px;width:190px;padding:8px 10px;border:2px solid #d7a85b;border-radius:10px;background:#1b1422eF;z-index:2}.enemy-hud b{font-size:13px;color:#ffe4a0}.enemy-hud small{font-size:11px;color:#eee}.logo{position:absolute;top:9px;left:50%;transform:translateX(-50%);font-weight:1000;letter-spacing:2px;font-size:clamp(17px,2.7vw,29px);color:#ffd76c;text-shadow:2px 3px #6f1524,-1px -1px #fff4,0 0 16px #ffb52c;text-align:center;pointer-events:none}
 .rightpanel{position:absolute;right:12px;top:12px;width:168px;padding:10px;border:2px solid #d7a85b;border-radius:12px;background:#1b1422eF;box-shadow:0 4px #4d1c2c}
 .rightpanel b{display:block;text-align:center;color:#ffe5a5;margin-bottom:7px}.rightpanel div{font-size:12px;color:#eee2d9;line-height:1.75}.rightpanel kbd{display:inline-block;min-width:23px;text-align:center;border:1px solid #d5ad65;border-radius:5px;color:#ffe4a0;margin-right:5px;background:#362336}
@@ -28,7 +28,7 @@ button{border:1px solid #c08b54;border-radius:9px;background:linear-gradient(#56
 <div class="shell">
 <div class="stage">
 <canvas id="game" width="1000" height="560"></canvas>
-<div class="hudtop"><div class="face">👩🏻‍🦰</div><div class="hudstats"><b>Elesis　 Nv.1</b><div class="bar hp"><i id="hpbar"></i></div><div class="bar mp"><i id="mpbar"></i></div><small id="stats">HP 150/150　 MP 50/50</small></div></div>
+<div class="hudtop"><div class="face">👩🏻‍🦰</div><div class="hudstats"><b>ELÉSIS　 Nv.<span id="level">1</span></b><div class="bar hp"><i id="hpbar"></i></div><div class="bar mp"><i id="mpbar"></i></div><small id="stats">HP 150/150　 MP 50/50</small><div class="bar xp" title="Experiência"><i id="xpbar"></i></div><small id="xpStats">EXP 0 / 100</small></div></div>
 <div class="enemy-hud"><b>SLIME · NV. 1</b><div class="bar hp"><i id="enemybar"></i></div><small id="enemyStats">HP 100/100</small></div>
 <div class="logo">GRAND ✦ CHASE</div>
 <div class="rightpanel"><b>CONTROLES</b><div><kbd>← →</kbd> Mover<br><kbd>↑</kbd> Pular<br><kbd>Z</kbd> Ataque<br><kbd>X</kbd> Habilidade<br><kbd>C</kbd> Especial<br><kbd>D</kbd> Defesa<br><kbd>R</kbd> Reiniciar</div></div>
@@ -85,7 +85,9 @@ function previewLoop(now){
 }
 requestAnimationFrame(previewLoop);
 
-const s={x:290,y:ground,vx:0,vy:0,face:1,t:0,act:'idle',actT:0,cd:0,hp:150,mp:50,slime:100,enemyX:690,enemyDir:-1,enemyState:'approach',enemyTimer:1.2,combo:0,comboTimer:0,attackLanded:false,hitT:0,hit:0,win:false,dead:false,def:false,inv:0,knock:0,particles:[],score:0,auto:false,autoThink:0,autoJumpCd:0};
+const s={x:290,y:ground,vx:0,vy:0,face:1,t:0,act:'idle',actT:0,cd:0,hp:150,mp:50,slime:100,enemyX:690,enemyDir:-1,enemyState:'approach',enemyTimer:1.2,combo:0,comboTimer:0,attackLanded:false,hitT:0,hit:0,win:false,dead:false,def:false,inv:0,knock:0,particles:[],score:0,level:1,xp:0,xpNext:100,xpAwarded:false,auto:false,autoThink:0,autoJumpCd:0};
+const maxHp=()=>150+(s.level-1)*15;
+function grantVictoryXp(){if(s.xpAwarded)return;s.xpAwarded=true;s.xp+=50;let gained=0;while(s.xp>=s.xpNext){s.xp-=s.xpNext;s.level++;s.xpNext=100+(s.level-1)*50;gained++}if(gained){s.hp=maxHp();s.mp=50;$("message").textContent=`Vitória! +50 EXP. ELÉSIS SUBIU PARA O NÍVEL ${s.level}! HP e MP restaurados.`}else{$("message").textContent=`Vitória! Slime derrotado: +50 EXP. Próximo nível: ${s.xp}/${s.xpNext} EXP.`}}
 const $=id=>document.getElementById(id);
 function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function ellipse(x,y,rx,ry,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill()}
@@ -126,7 +128,7 @@ function spawn(x,y,col,n){for(let i=0;i<n;i++){let a=Math.random()*6.28,v=1+Math
 function act(a){
  if(a==='auto'){s.auto=!s.auto;held.left=false;held.right=false;s.vx=0;const b=document.getElementById('autoToggle');b.classList.toggle('active',s.auto);b.setAttribute('aria-pressed',String(s.auto));b.textContent=s.auto?'Ⅱ Automático: ON':'▶ Automático: OFF';$('message').textContent=s.auto?'Combate automático ativado. A Elesis vai perseguir, atacar e tentar se defender.':'Combate manual ativado.';return}
  if(a==='reset'){
-  Object.assign(s,{x:290,y:ground,vx:0,vy:0,face:1,t:0,act:'idle',actT:0,cd:0,hp:150,mp:50,slime:100,enemyX:690,enemyDir:-1,enemyState:'approach',enemyTimer:1.2,combo:0,comboTimer:0,attackLanded:false,hitT:0,hit:0,win:false,dead:false,def:false,inv:0,knock:0,particles:[],score:0,auto:s.auto,autoThink:0,autoJumpCd:0});
+  Object.assign(s,{x:290,y:ground,vx:0,vy:0,face:1,t:0,act:'idle',actT:0,cd:0,hp:maxHp(),mp:50,slime:100,enemyX:690,enemyDir:-1,enemyState:'approach',enemyTimer:1.2,combo:0,comboTimer:0,attackLanded:false,hitT:0,hit:0,win:false,dead:false,def:false,inv:0,knock:0,particles:[],score:0,xpAwarded:false,auto:s.auto,autoThink:0,autoJumpCd:0});
   $('message').textContent='Batalha reiniciada. Acerte combos e desvie do ataque do Slime.';return;
  }
  if(s.dead||s.win)return;
@@ -191,11 +193,11 @@ function loop(now){
    const active=s.act==='attack'?(elapsed>7&&elapsed<17):(elapsed>11&&elapsed<(s.act==='skill'?26:35));
    const reach=Math.abs(s.enemyX-s.x);
    if(active&&reach<=(s.act==='attack'?94:135)&&Math.sign(s.enemyX-s.x)===s.face){
-    const dmg=s.act==='attack'?[0,14,18,25][s.combo]:(s.act==='skill'?34:57);
+    const baseDmg=s.act==='attack'?[0,14,18,25][s.combo]:(s.act==='skill'?34:57);const dmg=Math.round(baseDmg*(1+(s.level-1)*.06));
     s.slime=Math.max(0,s.slime-dmg);s.attackLanded=true;s.hit=dmg;s.hitT=30;s.enemyState='hurt';s.enemyTimer=.28;s.enemyX+=s.face*18;
     spawn(s.enemyX,ground-34,s.act==='attack'?'#fff0a0':'#ff526a',s.act==='special'?24:15);
     $('message').textContent=`Acerto! ${dmg} de dano${s.act==='attack'?' · combo '+s.combo+'/3':''}.`;
-    if(!s.slime){s.win=true;$('message').textContent='Vitória! Você derrotou o Slime.'}
+    if(!s.slime){s.win=true;grantVictoryXp()}
    }
   }
   // Slime telegraphs, lunges, then recovers. Jumping or guarding avoids/reduces damage.
@@ -227,7 +229,7 @@ function loop(now){
  if(s.hitT>0){g.font='bold 28px system-ui';g.lineWidth=4;g.strokeStyle='#34202c';g.strokeText(s.hit,s.enemyX-12,ground-98-s.hitT*.3);g.fillStyle='#ffe45b';g.fillText(s.hit,s.enemyX-12,ground-98-s.hitT*.3)}
  if(s.win||s.dead){g.fillStyle='#160d20bb';g.fillRect(280,180,440,100);g.textAlign='center';g.font='bold 36px system-ui';g.fillStyle=s.win?'#ffe3a0':'#ff9b9b';g.fillText(s.win?'VITÓRIA!':'DERROTA',500,235);g.font='16px system-ui';g.fillText('Pressione R para reiniciar',500,260);g.textAlign='left'}
  s.particles=s.particles.filter(p=>p.life-->0);for(let p of s.particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;box(p.x,p.y,5,5,p.c)}
- $('hpbar').style.width=s.hp/150*100+'%';$('mpbar').style.width=s.mp/50*100+'%';$('stats').textContent=`HP ${s.hp}/150　 MP ${Math.floor(s.mp)}/50`;
+ $('hpbar').style.width=s.hp/maxHp()*100+'%';$('mpbar').style.width=s.mp/50*100+'%';$('stats').textContent=`HP ${s.hp}/${maxHp()}　 MP ${Math.floor(s.mp)}/50`;$('level').textContent=s.level;$('xpbar').style.width=(s.xp/s.xpNext*100)+'%';$('xpStats').textContent=`EXP ${s.xp} / ${s.xpNext}`;
  $('enemybar').style.width=s.slime+'%';$('enemyStats').textContent=`HP ${s.slime}/100`;
  requestAnimationFrame(loop)
 }
