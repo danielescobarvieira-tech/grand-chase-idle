@@ -119,6 +119,19 @@ function hero(x,y,face,act,t,def){
  g.fillStyle='#17263b88';g.beginPath();g.ellipse(0,2,25,6,0,0,Math.PI*2);g.fill();
  g.imageSmoothingEnabled=false;
  g.drawImage(elesisSprites,frame*fw,row*fh,fw,fh,-fw*scale/2,-fh*scale,fw*scale,fh*scale);
+ // Golpe especial: arco de energia amplo, brilho e rastros para diferenciar do ataque comum.
+ if(act==='special'){
+  const pulse=(Math.sin(t*19)+1)/2, reach=54+pulse*13;
+  g.save();g.globalCompositeOperation='lighter';
+  g.lineCap='round';
+  g.strokeStyle='#ffb52e';g.lineWidth=10+pulse*5;
+  g.beginPath();g.arc(25,-55,reach,-1.22,0.92);g.stroke();
+  g.strokeStyle='#fff3a6';g.lineWidth=4+pulse*3;
+  g.beginPath();g.arc(25,-55,reach-5,-1.18,0.86);g.stroke();
+  g.fillStyle='#fff3a6';
+  for(let n=0;n<5;n++){const a=-1.15+n*.48,rr=reach+7+pulse*5;g.fillRect(Math.cos(a)*rr+20,Math.sin(a)*rr-55,4,4)}
+  g.restore();
+ }
  if(def){g.strokeStyle='#8fe6ff';g.lineWidth=3;g.beginPath();g.arc(0,-48,43,-1.15,1.15);g.stroke()}
  g.restore();
 }
