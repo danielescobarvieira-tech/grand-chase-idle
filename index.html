@@ -73,7 +73,7 @@ let previewRow=0,previewFrame=0,previewLast=0;
 const previewNames=['Repouso','Caminhada','Corrida','Ataque 1','Ataque 2','Habilidade','Dano','Queda','Vitória'];
 document.querySelectorAll('[data-sprite]').forEach(btn=>btn.addEventListener('click',()=>{
  previewRow=Number(btn.dataset.sprite);previewFrame=0;previewLast=0;
- document.getElementById('spriteStatus').textContent='Animação: '+previewNames[previewRow]+' · 6 quadros · 64 × 64 px';
+ document.getElementById('spriteStatus').textContent='Animação: '+previewNames[previewRow]+' · 6 quadros · '+Math.round(elesisSprites.naturalWidth/6)+' × '+Math.round(elesisSprites.naturalHeight/9)+' px';
 }));
 function previewLoop(now){
  requestAnimationFrame(previewLoop);
@@ -81,7 +81,7 @@ function previewLoop(now){
  if(!previewLast)previewLast=now;
  if(now-previewLast>125){previewFrame=(previewFrame+1)%6;previewLast=now}
  previewCtx.clearRect(0,0,256,256);previewCtx.imageSmoothingEnabled=false;
- previewCtx.drawImage(elesisSprites,previewFrame*64,previewRow*64,64,64,48,28,160,160);
+ const fw=elesisSprites.naturalWidth/6,fh=elesisSprites.naturalHeight/9;\n previewCtx.drawImage(elesisSprites,previewFrame*fw,previewRow*fh,fw,fh,58,28,140,160);
 }
 requestAnimationFrame(previewLoop);
 
@@ -113,7 +113,7 @@ function bg(t){
 function hero(x,y,face,act,t,def){
  if(!elesisSprites.complete||!elesisSprites.naturalWidth)return;
  const rowMap={idle:0,walk:1,run:2,attack:3,special:4,skill:5,defend:0,damage:6,fall:7,victory:8};
- const row=rowMap[act]??0,fw=64,fh=64,scale=1.65;
+ const row=rowMap[act]??0,fw=elesisSprites.naturalWidth/6,fh=elesisSprites.naturalHeight/9,scale=1.65;
  const total=act==='attack'?25:act==='skill'?36:act==='special'?48:1;
  const elapsed=Math.max(0,total-(s.actT||0));
  // Ataques usam os seis quadros próprios da spritesheet em sequência, sem loop.
