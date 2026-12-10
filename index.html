@@ -81,7 +81,8 @@ function previewLoop(now){
  if(!previewLast)previewLast=now;
  if(now-previewLast>125){previewFrame=(previewFrame+1)%6;previewLast=now}
  previewCtx.clearRect(0,0,256,256);previewCtx.imageSmoothingEnabled=false;
- const fw=elesisSprites.naturalWidth/6,fh=elesisSprites.naturalHeight/9;\n previewCtx.drawImage(elesisSprites,previewFrame*fw,previewRow*fh,fw,fh,58,28,140,160);
+ const fw=elesisSprites.naturalWidth/6,fh=elesisSprites.naturalHeight/9;
+ previewCtx.drawImage(elesisSprites,previewFrame*fw,previewRow*fh,fw,fh,58,28,140,160);
 }
 requestAnimationFrame(previewLoop);
 
