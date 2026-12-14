@@ -184,6 +184,15 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='arrowleft')held.left=false;if(k==='arrowright')held.right=false;if(k==='d'){held.defend=false;s.def=false}});
 let last=0;
+function safeLoop(now){
+ try{loop(now)}catch(err){
+  console.error('Erro no loop do Grand Chase:',err);
+  g.clearRect(0,0,W,H);g.fillStyle='#19384b';g.fillRect(0,0,W,H);
+  g.fillStyle='#fff';g.font='bold 22px system-ui';g.fillText('ERRO AO INICIAR O COMBATE',34,70);
+  g.font='15px system-ui';g.fillText(String(err&&err.message||err).slice(0,110),34,102);
+ }
+}
+window.addEventListener('error',e=>{console.error('Erro JavaScript:',e.message,e.filename,e.lineno)});
 function loop(now){
  let dt=Math.min(.04,(now-last)/1000||.016);last=now;s.t+=dt;
  if(!s.dead&&!s.win){
@@ -257,8 +266,8 @@ function loop(now){
  s.particles=s.particles.filter(p=>p.life-->0);for(let p of s.particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;box(p.x,p.y,5,5,p.c)}
  $('hpbar').style.width=s.hp/maxHp()*100+'%';$('mpbar').style.width=s.mp/50*100+'%';$('stats').textContent=`HP ${s.hp}/${maxHp()}　 MP ${Math.floor(s.mp)}/50`;$('level').textContent=s.level;$('xpbar').style.width=(s.xp/s.xpNext*100)+'%';$('xpStats').textContent=`EXP ${s.xp} / ${s.xpNext}`;
  $('enemybar').style.width=s.slime+'%';$('enemyStats').textContent=`HP ${s.slime}/100`;
- requestAnimationFrame(loop)
+ requestAnimationFrame(safeLoop)
 }
-requestAnimationFrame(loop);
+requestAnimationFrame(safeLoop);
 })();
 </script></body></html>
