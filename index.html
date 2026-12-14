@@ -117,7 +117,6 @@ function hero(x,y,face,act,t,def){
  const rowMap={idle:0,walk:1,run:2,attack:3,special:4,skill:5,defend:0,damage:6,fall:7,victory:8};
  const row=rowMap[act]??0,scale=1.65;
  const fw=elesisSprites.naturalWidth/6,fh=elesisSprites.naturalHeight/9;
- const sx=frame*fw+1,sy=row*fh+1,sw=fw-2,sh=fh-2;
  const total=act==='attack'?25:act==='skill'?36:act==='special'?48:1;
  const elapsed=Math.max(0,total-(s.actT||0));
  // Ataques usam os seis quadros próprios da spritesheet em sequência, sem loop.
@@ -125,6 +124,7 @@ function hero(x,y,face,act,t,def){
  const frame=attacking
   ?Math.min(5,Math.floor((elapsed/total)*6))
   :Math.floor(t*(act==='idle'?7:act==='walk'?10:act==='run'?13:12))%6;
+ const sx=frame*fw+1,sy=row*fh+1,sw=fw-2,sh=fh-2;
  g.save();
  g.translate(Math.round(x),Math.round(y+2));
  g.scale(face,1);
