@@ -21,6 +21,40 @@ main{max-width:1200px;margin:auto}.heading{display:flex;align-items:center;justi
 .auto-toggle{border-color:#e8c45e;background:linear-gradient(#76602a,#382b18);color:#fff1b4}.auto-toggle.active{background:linear-gradient(#287c53,#17432f);border-color:#8de5a8;color:#e4ffeb;box-shadow:0 0 12px #5ce49a66}.controls{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#15111d;border-top:1px solid #513b4b}
 button{border:1px solid #c08b54;border-radius:9px;background:linear-gradient(#563247,#2b1a2b);color:white;padding:10px 13px;font-weight:750;cursor:pointer}button:hover{filter:brightness(1.2)}button:active{transform:translateY(1px)}
 .note{padding:10px 14px;background:#100e18;color:#c9bdca;font-size:12px;line-height:1.5}
+
+/* --- Direção visual: ruínas de Canaban --- */
+:root{--gold:#ffd36d;--gold2:#a96938;--red:#bd263b;--ink:#0b1220;--panel:#171522}
+body{padding:14px;background:radial-gradient(ellipse at 50% -10%,#304e6b 0%,#171526 54%,#090b13 100%);letter-spacing:.1px}
+.heading h1{color:#ffe7a8;text-shadow:0 2px #7d1b2a,0 0 18px #ffb33d55}
+.shell{border:3px solid #b47a48;border-radius:13px;box-shadow:0 0 0 2px #352333,0 20px 65px #000b}
+.stage{background:#18374a;isolation:isolate}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 50px #07111c88,inset 0 -18px 30px #09101c66}
+.hudtop{left:15px;top:14px;padding:8px 14px 8px 8px;border:2px solid #f0c46c;border-radius:11px;background:linear-gradient(135deg,#171522f5,#342334f0);box-shadow:0 4px 0 #5a2734,0 7px 16px #0008;z-index:3}
+.face{width:64px;height:64px;border:2px solid #ffe09a;background:radial-gradient(circle at 50% 25%,#d94b55 0 28%,#612239 29% 52%,#221a2b 53%);font-size:39px;box-shadow:inset 0 0 12px #ffb14c44}
+.hudstats{width:220px}.hudstats b{color:#fff0c2;text-shadow:0 1px #000}.bar{height:14px;border:1px solid #f2d69a;background:#151725;box-shadow:inset 0 1px 3px #000}
+.hp i{background:linear-gradient(90deg,#a90e29,#fa394d,#ff9270)}.mp i{background:linear-gradient(90deg,#1245a2,#168fe0,#7be7ff)}
+.xp{height:7px;border-color:#b98d48}.xp i{background:linear-gradient(90deg,#c17b18,#ffdc65)}
+.logo{top:13px;font-size:clamp(20px,3vw,34px);letter-spacing:2px;color:#ffdc6f;text-shadow:2px 3px #681326,-1px -1px #fff9,0 0 22px #ffb52c99;z-index:2}
+.rightpanel{right:15px;top:14px;width:178px;padding:11px;border:2px solid #e2b765;border-radius:11px;background:linear-gradient(145deg,#1c1727f5,#2b1c2af0);box-shadow:0 4px 0 #5a2734,0 7px 16px #0008;z-index:3}
+.rightpanel b{color:#ffe5a5;letter-spacing:1px}.rightpanel div{font-size:13px;line-height:1.82}.rightpanel kbd{min-width:26px;border-color:#eac16b;background:linear-gradient(#493044,#211927);box-shadow:0 2px #100d16}
+.enemy-hud{left:auto;right:220px;bottom:18px;width:176px;border-color:#e1b45f;background:#171522eF;box-shadow:0 3px 0 #542331;z-index:3}
+.enemy-hud b{color:#ffe6a5}.enemy-hud .bar{height:10px}
+.bottomui{position:relative;min-height:104px;padding:10px 16px;background:linear-gradient(100deg,#251421,#131625 60%,#241526);border-top:2px solid #b47a48}
+.portrait{font-size:55px;filter:drop-shadow(0 2px 2px #000);line-height:1}
+.speech{border:2px solid #d5a35a;border-radius:9px;background:linear-gradient(135deg,#171523,#211b2a);box-shadow:inset 0 0 16px #0008;min-height:68px}
+.speech strong{color:#ffdf95;letter-spacing:.7px}.speech small{font-size:13px;line-height:1.35}
+.skills{gap:8px;padding:4px 2px 10px}
+.skill{width:59px;height:59px;border:2px solid #dca65d;border-radius:9px;background:linear-gradient(145deg,#701a32,#1b1428);font-size:29px;box-shadow:inset 0 0 14px #ff5b6944,0 3px 0 #572438;transition:transform .12s,filter .12s}
+.skill:nth-child(2){background:linear-gradient(145deg,#31548d,#1b1428)}.skill:nth-child(3){background:linear-gradient(145deg,#a34221,#291426)}
+.skill em{bottom:-17px;color:#ffe6b1;font-weight:800;font-size:11px;text-shadow:0 1px #000}
+.controls{background:linear-gradient(90deg,#17121e,#111522);border-top:1px solid #67424c}
+.controls button{border:1px solid #b7804d;background:linear-gradient(#563247,#2b1a2b);box-shadow:0 2px 0 #120e18}
+.controls button:focus-visible{outline:2px solid #ffe08a;outline-offset:2px}
+.note{background:#0c0d17;color:#bdb3c3}
+.sprite-lab{border-color:#b47a48;background:linear-gradient(145deg,#201725,#101522)}
+.sprite-lab h2{color:#ffe1a0}
+@media(max-width:700px){body{padding:5px}.hudtop{transform:scale(.68)}.rightpanel{transform:scale(.68)}.enemy-hud{right:8px;bottom:8px;transform:scale(.8);transform-origin:bottom right}.logo{top:95px}.bottomui{min-height:85px}.skill{width:42px;height:45px}.skills{gap:5px}.speech small{font-size:11px}}
+
 @media(max-width:700px){body{padding:7px}.hudtop{transform:scale(.78);transform-origin:top left}.rightpanel{transform:scale(.78);transform-origin:top right}.bottomui{padding:7px;gap:5px}.portrait{display:none}.skill{width:43px;height:45px}.speech{padding:6px}.controls button{flex:1;padding:11px 5px}}
 </style></head>
 <body><main>
@@ -95,22 +129,30 @@ function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Mat
 function ellipse(x,y,rx,ry,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill()}
 function path(points,c){g.fillStyle=c;g.beginPath();g.moveTo(...points[0]);for(let p of points.slice(1))g.lineTo(...p);g.closePath();g.fill()}
 function bg(t){
- let sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#1688d7');sky.addColorStop(.56,'#78c6db');sky.addColorStop(1,'#c8c78e');g.fillStyle=sky;g.fillRect(0,0,W,H);
- for(let i=0;i<8;i++){let x=(i*151-t*5%1200+1200)%1100;ellipse(x,66+i%3*25,48,13,'#eafaff');ellipse(x+25,61+i%3*25,30,17,'#fff')}
- path([[0,330],[130,160],[250,310],[390,122],[545,305],[720,160],[880,315],[1000,175],[1000,440],[0,440]],'#39839b');
- path([[0,355],[200,220],[355,355],[540,205],[720,365],[900,230],[1000,310],[1000,440],[0,440]],'#28667e');
- // castle ruins: columns and arches
- for(let i=0;i<7;i++){let x=i*165-25;box(x,185,25,250,'#5b5360');box(x-8,178,43,17,'#b8a27d');box(x+4,196,6,226,'#92816d');box(x+18,196,5,226,'#343e52');box(x-12,168,51,10,'#d1b783')}
- for(let i=0;i<5;i++){let x=65+i*220;box(x,160,125,17,'#746a63');box(x+9,146,108,16,'#b7a27c');box(x+19,164,7,26,'#524b53')}
- // hanging banners
- for(let x of [185,825]){box(x,188,6,155,'#58413c');path([[x+5,198],[x+48,198],[x+48,307],[x+27,326],[x+5,307]],'#b91f35');path([[x+20,225],[x+34,240],[x+20,272],[x+27,241]],'#f5ca5d')}
- // waterfall and foliage
- box(495,245,38,178,'#45bde1');box(500,245,7,178,'#c3f8f5');box(519,245,5,178,'#1b82bd');
- for(let i=0;i<80;i++){let x=(i*83+17)%1000,y=320+(i*37)%105;box(x,y,7,4,i%2?'#68a947':'#9ac75a')}
- // platform
- box(0,ground,1000,128,'#38475a');box(0,ground,1000,13,'#d7b77a');box(0,ground+13,1000,8,'#77695d');
- for(let x=0;x<1000;x+=48){box(x,ground+25,44,22,x%96?'#657078':'#777b77');box(x+4,ground+28,34,3,'#c2ad84');box(x,ground+49,44,25,'#34475b');box(x+8,ground+55,3,14,'#83929a')}
- box(0,ground+85,1000,43,'#06436b');for(let x=0;x<1000;x+=55){box((x+t*12)%1000,ground+96,27,2,'#29a7c8')}
+ // Céu em camadas e montanhas distantes
+ let sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#0879c9');sky.addColorStop(.43,'#69b8df');sky.addColorStop(.76,'#b4d5c4');sky.addColorStop(1,'#e0c98f');g.fillStyle=sky;g.fillRect(0,0,W,H);
+ for(let i=0;i<7;i++){let x=(i*177-t*4%1180+1180)%1120,y=48+(i%3)*24;ellipse(x,y,48,13,'#effaff');ellipse(x+24,y-6,29,18,'#fff');ellipse(x+49,y+2,35,12,'#dceefa')}
+ // serras e castelo distante
+ path([[0,338],[105,225],[190,300],[315,177],[430,290],[555,155],[690,292],[815,190],[925,295],[1000,225],[1000,440],[0,440]],'#2f819a');
+ path([[0,365],[150,270],[265,345],[410,222],[555,350],[720,218],[850,345],[1000,255],[1000,440],[0,440]],'#276b85');
+ for(let i=0;i<8;i++){let x=570+i*22;box(x,178-(i%3)*18,13+(i%2)*7,85+(i%3)*18,'#467da0');box(x+3,163-(i%3)*18,6,18,'#9bc7d8')}
+ // ruínas de pedra: pilares, arcos e blocos de topo
+ for(let i=0;i<6;i++){let x=i*190-35;box(x,190,35,244,'#4c5260');box(x+7,198,8,224,'#8d887b');box(x+23,198,6,224,'#303b50');box(x-12,177,60,17,'#b99b70');box(x-17,165,70,13,'#6c6570');box(x-11,157,58,8,'#d3b47e')}
+ for(let i=0;i<5;i++){let x=70+i*220;box(x,174,130,18,'#555968');box(x+7,158,116,17,'#b69c76');box(x+15,145,100,12,'#6d6870');box(x+24,194,8,43,'#756e68')}
+ // arcos vazados simulados e sombras
+ for(let i=0;i<4;i++){let x=110+i*235;g.fillStyle='#164c70';g.beginPath();g.arc(x,410,48,Math.PI,0);g.lineTo(x+48,440);g.lineTo(x-48,440);g.closePath();g.fill();g.strokeStyle='#a88d6c';g.lineWidth=10;g.beginPath();g.arc(x,410,48,Math.PI,0);g.stroke()}
+ // estandartes vermelhos e dourados
+ for(let x of [196,786]){box(x,178,6,25,'#e4c77f');path([[x+5,198],[x+53,198],[x+53,318],[x+29,340],[x+5,318]],'#a91e37');path([[x+22,224],[x+29,239],[x+36,224],[x+34,270],[x+29,260],[x+24,270]],'#f6cf61')}
+ // quedas d'água e vegetação nas ruínas
+ for(let x of [300,640]){box(x,275,35,155,'#168fc4');box(x+5,275,7,155,'#a5efff');box(x+23,275,4,155,'#52d2ec');for(let k=0;k<8;k++)box(x+3+(k*7)%28,285+(k*29)%130,3,12,'#d4fbff')}
+ for(let i=0;i<115;i++){let x=(i*79+23)%1000,y=325+(i*31)%105;box(x,y,7+(i%3),4,i%3?'#579b3c':'#9acb4e');if(i%4===0)box(x+2,y-4,5,5,'#c3d85a')}
+ // ponte de pedra em primeiro plano
+ box(0,ground,1000,128,'#34485a');box(0,ground,1000,13,'#e0c187');box(0,ground+13,1000,8,'#7a685d');
+ for(let x=0;x<1000;x+=48){box(x,ground+22,44,24,x%96?'#6d7880':'#8a8377');box(x+4,ground+25,34,4,'#d1b68a');box(x+2,ground+32,39,3,'#4b5866');box(x,ground+49,44,25,'#34475b');box(x+8,ground+55,3,14,'#8e9ba0');box(x+30,ground+61,7,3,'#a68b68')}
+ // musgo pendente na borda
+ for(let x=0;x<1000;x+=29){let h=5+(Math.sin(x*1.7)+1)*5;box(x,ground+5,18,h,'#6caa3c');box(x+5,ground+9,5,h+5,'#a1c94e')}
+ // água sob a ponte
+ box(0,ground+85,1000,43,'#06436b');for(let x=0;x<1000;x+=55){let xx=(x+t*18)%1000;box(xx,ground+96,27,2,'#39b8d7');box((xx+19)%1000,ground+111,13,1,'#86e5ed')}
 }
 function hero(x,y,face,act,t,def){
  if(!elesisSprites.complete||!elesisSprites.naturalWidth)return;
