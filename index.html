@@ -81,8 +81,10 @@ function previewLoop(now){
  if(!previewLast)previewLast=now;
  if(now-previewLast>125){previewFrame=(previewFrame+1)%6;previewLast=now}
  previewCtx.clearRect(0,0,256,256);previewCtx.imageSmoothingEnabled=false;
- const fw=elesisSprites.naturalWidth/6,fh=elesisSprites.naturalHeight/9;
- previewCtx.drawImage(elesisSprites,previewFrame*fw,previewRow*fh,fw,fh,58,28,140,160);
+ const sx=Math.round(previewFrame*elesisSprites.naturalWidth/6)+1;
+ const ex=Math.round((previewFrame+1)*elesisSprites.naturalWidth/6)-1;
+ const sy=previewRow*64,sh=64;
+ previewCtx.drawImage(elesisSprites,sx,sy,ex-sx,sh,58,28,140,160);
 }
 requestAnimationFrame(previewLoop);
 
@@ -114,7 +116,10 @@ function bg(t){
 function hero(x,y,face,act,t,def){
  if(!elesisSprites.complete||!elesisSprites.naturalWidth)return;
  const rowMap={idle:0,walk:1,run:2,attack:3,special:4,skill:5,defend:0,damage:6,fall:7,victory:8};
- const row=rowMap[act]??0,fw=elesisSprites.naturalWidth/6,fh=elesisSprites.naturalHeight/9,scale=1.65;
+ const row=rowMap[act]??0,scale=1.65;
+ const sx=Math.round(frame*elesisSprites.naturalWidth/6)+1;
+ const ex=Math.round((frame+1)*elesisSprites.naturalWidth/6)-1;
+ const sy=row*64,sw=ex-sx,sh=64;
  const total=act==='attack'?25:act==='skill'?36:act==='special'?48:1;
  const elapsed=Math.max(0,total-(s.actT||0));
  // Ataques usam os seis quadros próprios da spritesheet em sequência, sem loop.
@@ -129,7 +134,7 @@ function hero(x,y,face,act,t,def){
  g.beginPath();g.ellipse(0,2,25,6,0,0,Math.PI*2);g.fill();
  g.imageSmoothingEnabled=false;
  // A pose completa vem da arte original: corpo, braços, pernas e espada permanecem coerentes.
- g.drawImage(elesisSprites,frame*fw,row*fh,fw,fh,-fw*scale/2,-fh*scale,fw*scale,fh*scale);
+ g.drawImage(elesisSprites,sx,sy,sw,sh,-32*scale,-64*scale,64*scale,64*scale);
  if(def||act==='defend'){
   g.strokeStyle='#8fe6ff';g.lineWidth=3;
   g.beginPath();g.arc(0,-48,43,-1.15,1.15);g.stroke();
