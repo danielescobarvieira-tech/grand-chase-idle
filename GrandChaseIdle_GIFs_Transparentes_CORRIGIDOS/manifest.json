@@ -1,0 +1,52 @@
+{
+  "character": "Elesis",
+  "animations": {
+    "walk": {
+      "file": "walk.gif",
+      "frames": 6,
+      "size": [
+        500,
+        374
+      ],
+      "transparent_pixels_first_frame": 128054
+    },
+    "run": {
+      "file": "run.gif",
+      "frames": 6,
+      "size": [
+        500,
+        382
+      ],
+      "transparent_pixels_first_frame": 130612
+    },
+    "jump": {
+      "file": "jump.gif",
+      "frames": 5,
+      "size": [
+        600,
+        378
+      ],
+      "transparent_pixels_first_frame": 168806
+    },
+    "hit": {
+      "file": "hit.gif",
+      "frames": 4,
+      "size": [
+        760,
+        338
+      ],
+      "transparent_pixels_first_frame": 196980
+    },
+    "victory": {
+      "file": "victory.gif",
+      "frames": 5,
+      "size": [
+        600,
+        376
+      ],
+      "transparent_pixels_first_frame": 163923
+    }
+  },
+  "format": "GIF89a with transparent palette index 255",
+  "method": "Near-neutral checkerboard pixels connected to frame boundaries were made transparent; enclosed whites in sword/armor remain opaque."
+}
