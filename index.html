@@ -56,18 +56,78 @@ body{padding:14px;background:radial-gradient(ellipse at 50% -10%,#304e6b 0%,#171
 @media(max-width:700px){body{padding:5px}.hudtop{transform:scale(.68)}.rightpanel{transform:scale(.68)}.enemy-hud{right:8px;bottom:8px;transform:scale(.8);transform-origin:bottom right}.logo{top:95px}.bottomui{min-height:85px}.skill{width:42px;height:45px}.skills{gap:5px}.speech small{font-size:11px}}
 
 @media(max-width:700px){body{padding:7px}.hudtop{transform:scale(.78);transform-origin:top left}.rightpanel{transform:scale(.78);transform-origin:top right}.bottomui{padding:7px;gap:5px}.portrait{display:none}.skill{width:43px;height:45px}.speech{padding:6px}.controls button{flex:1;padding:11px 5px}}
+
+/* HUD v2 — layout de RPG de ação */
+.heading{display:none}
+.shell{border:1px solid #c59a59;border-radius:8px;background:#0a101b;box-shadow:0 0 0 2px #251b27,0 24px 70px #000b}
+.stage{overflow:hidden;min-height:0}
+.stage canvas#game{width:100%;height:auto;aspect-ratio:25/14;display:block}
+.hudtop{left:18px;top:16px;gap:12px;padding:8px 15px 9px 8px;border:1px solid #e4bd70;border-radius:7px;background:linear-gradient(110deg,rgba(15,17,29,.96),rgba(43,25,36,.94));box-shadow:0 3px 0 #5a2b32,0 8px 20px #0009;min-width:315px}
+.face{width:76px;height:76px;border:2px solid #f3d18a;border-radius:4px;background:linear-gradient(145deg,#5d2438,#171725);overflow:hidden;box-shadow:inset 0 0 15px #f6c66b33}
+.face canvas,.portrait canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.hudstats{width:225px}
+.hudstats b{font-size:15px;letter-spacing:1px;color:#ffe7b1}
+.hudstats small{font-size:10px;color:#e4d4c2;letter-spacing:.3px}
+.bar{height:12px;border-radius:2px;border:1px solid #bba071;margin-top:5px;background:#111522}
+.hp i{background:linear-gradient(90deg,#8e102b,#d92e43 65%,#ff796a)}
+.mp i{background:linear-gradient(90deg,#123b88,#167ed0 65%,#77ddf4)}
+.xp{height:6px;border-color:#9f824e;margin-top:6px}
+.xp i{background:linear-gradient(90deg,#9c6417,#f4ca5d,#fff0a2)}
+.logo{top:17px;font-family:Georgia,serif;font-size:clamp(20px,3vw,32px);letter-spacing:3px;color:#ffe09a;text-shadow:2px 3px #5d1525,0 0 18px #ffbf4b88}
+.rightpanel{right:18px;top:16px;width:auto;min-width:150px;padding:8px 12px;border:1px solid #d7ad66;border-radius:6px;background:rgba(15,17,29,.88);box-shadow:0 3px 0 #4b2732;backdrop-filter:blur(3px)}
+.rightpanel b{font-family:Georgia,serif;font-size:12px;letter-spacing:1.6px;margin-bottom:3px}
+.rightpanel div{font-size:11px;line-height:1.55;color:#e8ddca}
+.rightpanel kbd{min-width:21px;padding:0 3px;border-radius:3px;border:1px solid #c49b5c;background:#302333;color:#ffe5a8;font-size:10px}
+.enemy-hud{right:18px;bottom:17px;left:auto;width:190px;padding:8px 10px;border:1px solid #d3a65f;border-radius:5px;background:rgba(17,18,29,.92);box-shadow:0 3px 0 #512632}
+.enemy-hud b{font-family:Georgia,serif;font-size:12px;letter-spacing:1px}
+.enemy-hud small{font-size:10px}
+.bottomui{min-height:116px;display:grid;grid-template-columns:minmax(245px,1.15fr) auto auto;align-items:center;gap:18px;padding:10px 16px;background:linear-gradient(100deg,#17131f,#101624 58%,#211622);border-top:2px solid #b58a4c}
+.dialogue{gap:12px}
+.portrait{width:76px;height:76px;flex:0 0 76px;border:2px solid #d9b36c;border-radius:5px;background:linear-gradient(145deg,#5d2438,#171725);overflow:hidden;line-height:0}
+.speech{min-height:72px;padding:10px 14px;border:1px solid #b88b50;border-radius:5px;background:linear-gradient(135deg,#171522,#211a2b);box-shadow:inset 0 0 16px #0008}
+.speech strong{font-family:Georgia,serif;font-size:13px;letter-spacing:1.6px;color:#ffdf99}
+.speech small{font-size:12px;line-height:1.35;color:#eee2d3}
+.actionbar{display:flex;align-items:center;gap:8px}
+.skill{width:62px;height:62px;display:flex;align-items:center;justify-content:center;position:relative;border:2px solid #b88a4d;border-radius:5px;background:linear-gradient(145deg,#57243a,#171624);box-shadow:inset 0 0 13px #f4b94a22,0 3px 0 #090c14}
+.skill span{font-family:Georgia,serif;font-size:31px;color:#ffe3a1;text-shadow:0 2px #76213a}
+.skill.skill-magic{background:linear-gradient(145deg,#254b78,#171624)}
+.skill.skill-special{background:linear-gradient(145deg,#8c3b25,#211421);border-color:#e4b85f}
+.skill em{position:absolute;right:3px;bottom:3px;min-width:17px;padding:1px 3px;border:1px solid #e3c27f;border-radius:3px;background:#17131f;color:#ffe5ad;font:bold 10px system-ui;text-align:center}
+.skill small{position:absolute;left:0;right:0;bottom:-17px;text-align:center;color:#d8c5a7;font-size:9px;white-space:nowrap}
+.gearbar{display:flex;gap:5px;padding-left:13px;border-left:1px solid #65503d}
+.gear-slot{width:42px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid #786345;border-radius:4px;background:linear-gradient(145deg,#292433,#111522);color:#d8bd83}
+.gear-slot span{font-size:21px;line-height:23px}.gear-slot small{font-size:8px;color:#bfb1a1}
+.controls{padding:8px 12px;background:#0c101a;border-top:1px solid #574239}
+.controls button{padding:8px 11px;border-radius:4px;font-size:11px;background:linear-gradient(#493043,#211a2a);border-color:#8e6a4c}
+.controls .auto-toggle.active{background:linear-gradient(#287c53,#17432f)}
+.note{font-size:10px;padding:7px 12px;background:#090d15;color:#9e9aa7}
+.sprite-lab{display:none!important}
+@media(max-width:760px){
+ .hudtop{left:7px;top:7px;min-width:0;gap:6px;padding:5px;transform:scale(.78);transform-origin:top left}
+ .face{width:54px;height:54px}.hudstats{width:150px}.hudstats b{font-size:11px}
+ .rightpanel{right:7px;top:7px;min-width:0;padding:5px 7px;transform:scale(.78);transform-origin:top right}
+ .rightpanel div{font-size:9px}.rightpanel kbd{min-width:16px}
+ .logo{top:73px;font-size:17px}
+ .enemy-hud{right:7px;bottom:7px;width:130px;padding:5px;transform:scale(.82);transform-origin:bottom right}
+ .bottomui{grid-template-columns:1fr auto;gap:8px;padding:7px;min-height:85px}
+ .portrait{width:50px;height:50px;flex-basis:50px}.speech{min-height:50px;padding:6px}.speech small{font-size:10px}
+ .actionbar{gap:4px}.skill{width:43px;height:45px}.skill span{font-size:23px}.skill small{display:none}
+ .gearbar{display:none}
+ .controls{gap:4px;padding:6px}.controls button{flex:1;padding:8px 4px;font-size:10px}
+}
+@media(max-width:440px){.dialogue{gap:5px}.portrait{display:none}.bottomui{grid-template-columns:1fr auto}.gearbar{display:none}.skill{width:38px;height:40px}}
 </style></head>
 <body><main>
 <div class="heading"><h1>⚔ Grand Chase — Elesis</h1><small>Protótipo de combate · pixel art</small></div>
 <div class="shell">
 <div class="stage">
 <canvas id="game" width="1000" height="560"></canvas>
-<div class="hudtop"><div class="face">👩🏻‍🦰</div><div class="hudstats"><b>ELÉSIS　 Nv.<span id="level">1</span></b><div class="bar hp"><i id="hpbar"></i></div><div class="bar mp"><i id="mpbar"></i></div><small id="stats">HP 150/150　 MP 50/50</small><div class="bar xp" title="Experiência"><i id="xpbar"></i></div><small id="xpStats">EXP 0 / 100</small></div></div>
+<div class="hudtop"><div class="face"><canvas id="heroPortraitTop" width="96" height="96" aria-label="Retrato da Elesis"></canvas></div><div class="hudstats"><b>ELÉSIS　 Nv.<span id="level">1</span></b><div class="bar hp"><i id="hpbar"></i></div><div class="bar mp"><i id="mpbar"></i></div><small id="stats">HP 150/150　 MP 50/50</small><div class="bar xp" title="Experiência"><i id="xpbar"></i></div><small id="xpStats">EXP 0 / 100</small></div></div>
 <div class="enemy-hud"><b>SLIME · NV. 1</b><div class="bar hp"><i id="enemybar"></i></div><small id="enemyStats">HP 100/100</small></div>
 <div class="logo">GRAND ✦ CHASE</div>
 <div class="rightpanel"><b>CONTROLES</b><div><kbd>← →</kbd> Mover<br><kbd>↑</kbd> Pular<br><kbd>Z</kbd> Ataque<br><kbd>X</kbd> Habilidade<br><kbd>C</kbd> Especial<br><kbd>D</kbd> Defesa<br><kbd>R</kbd> Reiniciar</div></div>
 </div>
-<div class="bottomui"><div class="dialogue"><div class="portrait">👩🏻‍🦰</div><div class="speech"><strong>ELÉSIS</strong><small id="message">Vamos nessa! Prepare-se para lutar.</small></div></div><div class="skills"><div class="skill">🗡️<em>Z</em></div><div class="skill">🌙<em>X</em></div><div class="skill">🔥<em>C</em></div></div></div>
+<div class="bottomui"><div class="dialogue"><div class="portrait"><canvas id="heroPortraitBottom" width="96" height="96" aria-label="Retrato da Elesis"></canvas></div><div class="speech"><strong>ELÉSIS</strong><small id="message">Vamos nessa! Prepare-se para lutar.</small></div></div><div class="actionbar" aria-label="Habilidades"><div class="skill skill-basic"><span>⚔</span><em>Z</em><small>Combo</small></div><div class="skill skill-magic"><span>✦</span><em>X</em><small>Corte lunar</small></div><div class="skill skill-special"><span>✹</span><em>C</em><small>Especial</small></div></div><div class="gearbar" aria-label="Equipamentos"><div class="gear-slot"><span>♜</span><small>Arma</small></div><div class="gear-slot"><span>⬡</span><small>Armadura</small></div><div class="gear-slot"><span>◇</span><small>Acessório</small></div></div></div>
 <div class="controls">
 <button data-act="left">◀ Esquerda</button><button data-act="right">Direita ▶</button><button data-act="jump">⬆ Pular</button><button data-act="attack">Z · Ataque</button><button data-act="skill">X · Habilidade</button><button data-act="special">C · Especial</button><button data-act="defend">D · Defesa</button><button id="autoToggle" class="auto-toggle" data-act="auto" aria-pressed="false">▶ Automático: OFF</button><button data-act="reset">R · Reiniciar</button>
 </div>
@@ -101,6 +161,14 @@ const cv=document.getElementById('game'),g=cv.getContext('2d'),W=1000,H=560,grou
 g.imageSmoothingEnabled=false;
 const elesisSprites=new Image();
 elesisSprites.src='elesis_nova_preview.png';
+function drawHeroPortrait(canvasId){
+ const c=document.getElementById(canvasId);if(!c)return;
+ const ctx=c.getContext('2d');
+ const paint=()=>{if(!elesisSprites.naturalWidth)return;const fw=elesisSprites.naturalWidth/6,fh=elesisSprites.naturalHeight/9;ctx.clearRect(0,0,c.width,c.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(elesisSprites,1,1,fw-2,fh-2,0,0,c.width,c.height)};
+ if(elesisSprites.complete&&elesisSprites.naturalWidth)paint();else elesisSprites.addEventListener('load',paint,{once:true});
+}
+drawHeroPortrait('heroPortraitTop');drawHeroPortrait('heroPortraitBottom');
+
 const elesisGifs={};
 ['walk','run','jump','hit','victory'].forEach(name=>{const img=new Image();img.src='GrandChaseIdle_GIFs_Transparentes_CORRIGIDOS/'+name+'.gif';elesisGifs[name]=img;});
 const previewCanvas=document.getElementById('spritePreview');
