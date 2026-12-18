@@ -101,6 +101,8 @@ const cv=document.getElementById('game'),g=cv.getContext('2d'),W=1000,H=560,grou
 g.imageSmoothingEnabled=false;
 const elesisSprites=new Image();
 elesisSprites.src='elesis_nova_preview.png';
+const elesisGifs={};
+['walk','run','jump','hit','victory'].forEach(name=>{const img=new Image();img.src='GrandChaseIdle_GIFs_Transparentes_CORRIGIDOS/'+name+'.gif';elesisGifs[name]=img;});
 const previewCanvas=document.getElementById('spritePreview');
 const previewCtx=previewCanvas.getContext('2d');
 let previewRow=0,previewFrame=0,previewLast=0;
@@ -155,6 +157,14 @@ function bg(t){
  box(0,ground+85,1000,43,'#06436b');for(let x=0;x<1000;x+=55){let xx=(x+t*18)%1000;box(xx,ground+96,27,2,'#39b8d7');box((xx+19)%1000,ground+111,13,1,'#86e5ed')}
 }
 function hero(x,y,face,act,t,def){
+ const gifName=act==='victory'?'victory':act==='damage'?'hit':(y<ground-1?'jump':(act==='run'?'run':act==='walk'?'walk':null));
+ const gif=gifName?elesisGifs[gifName]:null;
+ if(gif&&gif.complete&&gif.naturalWidth){
+  const maxW=gifName==='hit'?150:gifName==='victory'?142:gifName==='jump'?130:125,maxH=gifName==='hit'?118:gifName==='victory'?132:gifName==='jump'?132:126;
+  const scale=Math.min(maxW/gif.naturalWidth,maxH/gif.naturalHeight),dw=gif.naturalWidth*scale,dh=gif.naturalHeight*scale;
+  g.save();g.translate(Math.round(x),Math.round(y+2));g.scale(face,1);g.fillStyle='#17263b88';g.beginPath();g.ellipse(0,2,25,6,0,0,Math.PI*2);g.fill();g.imageSmoothingEnabled=false;g.drawImage(gif,-dw/2,-dh,dw,dh);
+  if(def){g.strokeStyle='#8fe6ff';g.lineWidth=3;g.beginPath();g.arc(0,-48,43,-1.15,1.15);g.stroke()}g.restore();return;
+ }
  if(!elesisSprites.complete||!elesisSprites.naturalWidth)return;
  const rowMap={idle:0,walk:1,run:2,attack:3,special:4,skill:5,defend:0,damage:6,fall:7,victory:8};
  const row=rowMap[act]??0,scale=1.65;
@@ -262,6 +272,7 @@ function loop(now){
   if(s.knock){s.x+=s.knock*dt;s.knock*=Math.pow(.015,dt)}
   s.x=Math.max(42,Math.min(958,s.x+s.vx*60*dt));
   if(s.y<ground||s.vy<0){s.y+=s.vy*60*dt;s.vy+=34*dt;if(s.y>ground){s.y=ground;s.vy=0}}
+  if(s.y<ground-1&&s.actT<=0)s.act='jump';
   if(s.cd>0)s.cd=Math.max(0,s.cd-dt*60);
   if(s.actT>0){s.actT-=dt*60;if(s.actT<=0){s.act='idle';s.def=held.defend}}
   else if(s.def)s.act='defend';else if(Math.abs(s.vx)>.7)s.act='walk';else s.act='idle';
@@ -293,7 +304,7 @@ function loop(now){
     if(s.enemyTimer<=0){
      if(Math.abs(s.x-s.enemyX)<62&&s.y>=ground-30&&s.inv<=0){
       const blocked=s.def,dmg=blocked?4:14;s.hp=Math.max(0,s.hp-dmg);s.inv=.85;s.knock=(s.x<s.enemyX?-1:1)*(blocked?65:180);
-      s.hitT=22;spawn(s.x,ground-30,blocked?'#7ee7ff':'#ff6a58',blocked?6:13);
+      s.hitT=22;s.act='damage';s.actT=22;spawn(s.x,ground-30,blocked?'#7ee7ff':'#ff6a58',blocked?6:13);
       $('message').textContent=blocked?'Defesa! Dano reduzido.':'Você foi atingido! Pule ou defenda o próximo ataque.';
       if(!s.hp){s.dead=true;$('message').textContent='Derrotada! Pressione R para tentar novamente.'}
      }
